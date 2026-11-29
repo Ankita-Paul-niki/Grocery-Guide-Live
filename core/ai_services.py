@@ -283,10 +283,9 @@ def get_ai_shopping_assistant(user_prompt: str, chat_history: list = None, user=
 
     2. **Recipe & Pantry Budget Workflow**:
        - Whenever the user asks for recipes within a budget (e.g., "under ₹50", "50 rupees budget", "1-50"), **ALWAYS call `search_recipes_by_budget`** first and ONLY show recipes returned by that tool whose `estimated_total` fits the budget. Never guess or include recipes above the budget.
-       - When asked for a specific named recipe, call `check_recipe_ingredients`. Display details and image.
+       - When asked for a specific named recipe, call `check_recipe_ingredients`. Display the recipe details and render its image using `<img src="IMAGE_URL" style="width:100%; border-radius:8px; margin:8px 0;">` (if `image_url` is non-empty).
        - If ingredients are available, ask if they have any at home. Filter those out and ask to add the rest via `add_items_to_cart`.
-       - **Image & Link Rule**: ONLY embed an image using `![Recipe Name](image_url)`
-       - **Strict Formatting Rule**: Do NOT output any URLs, image links, or Markdown syntax (no `![...]`, `**`, or `###`). Do NOT display internal database IDs like `(ID: 43)` to the user.       """
+          """
     # Model fallback rotation restricted to Gemini 3.8 Flash and Gemini 3.5 Flash-Lite
     models_to_try = ['gemini-3.8-flash', 'gemini-3.5-flash-lite']
     response = None
